@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ===== Design Tokens (Tailwind v4 @theme) ===== */
+@theme {
+  /* Brand */
+  --color-ub-green: #0ea47a; /* primary */
+  --color-ub-dark: #0b3b2e; /* deep green */
+  --color-ub-light: #e7fff7; /* mint */
+
+  /* Accents */
+  --color-ub-teal: #14b8a6;
+  --color-ub-gold: #f59e0b; /* warm accent for CTAs */
+
+  /* Surfaces & lines */
+  --color-surface: #ffffff;
+  --color-soft: #f7faf9;
+  --color-stroke: #e6ece9;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px rgba(11, 59, 46, 0.08);
+  --shadow-card: 0 12px 40px rgba(11, 59, 46, 0.12);
+
+  /* Fonts */
+  --font-display: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+}
+
+/* ===== Global ===== */
+:root {
+  color-scheme: light;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply font-body antialiased bg-white text-gray-800;
+}
+
+/* ===== Helpers ===== */
+.container-gutter {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+.surface {
+  @apply bg-[--color-surface] border border-[--color-stroke] rounded-[--radius-2xl];
+}
+.card {
+  @apply surface shadow-[--shadow-soft];
+}
+.card-elev {
+  @apply surface shadow-[--shadow-card];
+}
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold bg-ub-light text-ub-dark;
+}
+
+.btn-base {
+  @apply inline-flex items-center justify-center gap-2 rounded-[--radius-xl] px-5 py-3 font-semibold transition active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-ub-teal/50;
+}
+.btn-primary {
+  @apply btn-base bg-ub-green text-white hover:opacity-95;
+}
+.btn-ghost {
+  @apply btn-base border border-[--color-stroke] bg-white hover:bg-[--color-soft];
+}
+.btn-accent {
+  @apply btn-base bg-ub-gold text-white hover:brightness-95;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(
+    135deg,
+    var(--color-ub-dark),
+    var(--color-ub-teal)
+  );
+}
+
+/* Fancy gradient border container */
+.gradient-border {
+  @apply p-[1px] rounded-[--radius-2xl];
+  background-image: linear-gradient(
+    135deg,
+    var(--color-ub-teal),
+    var(--color-ub-green)
+  );
+}
+
+/* Focus ring for key interactive elements */
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-ub-green/60;
+}
